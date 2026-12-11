@@ -1,0 +1,10 @@
+{
+  "name": "LIFELINE Emergency Communication",
+  "short_name": "LIFELINE",
+  "description": "Disaster-resilient off-grid emergency communication simulator & rescue finder.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0b111e",
+  "icons": []
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "flood",
+    "name": "Coastal Flood Surge",
+    "disaster": "flood",
+    "description": "Storm surge floods low-elevation (<6m) coastal nodes, knocks out Cell Tower T3 & ISP-3, and degrades links.",
+    "severity": 0.78,
+    "timelineHours": 18,
+    "weather": { "rainIntensity": 0.8, "floodLevelM": 6.5, "windSpeedKmH": 55, "solarIrradiance": 0.25 }
+  },
+  {
+    "id": "cyclone",
+    "name": "Category-4 Cyclone",
+    "disaster": "cyclone",
+    "description": "High winds & heavy rain sever grid power, kill cell towers T1–T3, and attenuate satellite/RF links.",
+    "severity": 0.9,
+    "timelineHours": 24,
+    "weather": { "rainIntensity": 0.95, "floodLevelM": 5.5, "windSpeedKmH": 145, "solarIrradiance": 0.1 }
+  },
+  {
+    "id": "earthquake",
+    "name": "7.1M Earthquake",
+    "disaster": "earthquake",
+    "description": "Damages urban fiber/cell towers & triggers landslide isolating Pine Valley; hospitals surge with P0/P1 SOS.",
+    "severity": 0.85,
+    "timelineHours": 12,
+    "weather": {
+      "rainIntensity": 0.15,
+      "floodLevelM": 0,
+      "windSpeedKmH": 18,
+      "solarIrradiance": 0.75,
+      "landslideBlockedZone": { "x": 860, "y": 180, "radius": 75 }
+    }
+  },
+  {
+    "id": "grid_blackout",
+    "name": "Regional Grid Blackout",
+    "disaster": "grid_blackout",
+    "description": "Total grid failure across all zones. Grid-powered cell towers & Wi-Fi hubs drain rapidly; solar/battery mesh survives.",
+    "severity": 0.7,
+    "timelineHours": 36,
+    "weather": { "rainIntensity": 0.1, "floodLevelM": 0, "windSpeedKmH": 12, "solarIrradiance": 0.8 }
+  },
+  {
+    "id": "cyber_outage",
+    "name": "Cyber / ISP Backbone Outage",
+    "disaster": "cyber_outage",
+    "description": "All IP backhaul, fiber, and cellular core networks are offline. Off-grid LoRa, VHF, HF, and BLE mesh carry all traffic.",
+    "severity": 0.75,
+    "timelineHours": 8,
+    "weather": { "rainIntensity": 0.05, "floodLevelM": 0, "windSpeedKmH": 10, "solarIrradiance": 0.85 }
+  }
+]
