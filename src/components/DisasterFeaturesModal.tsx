@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useSimStore } from '../store/useSimStore';
 import { decodeMorse, encodeMorse } from '../engine/radios';
+import { playMorseWithFlashlight, type MorseBlinkHandle } from '../utils/morseFlashlight';
 
 interface DisasterFeaturesModalProps {
   open: boolean;
@@ -42,6 +43,7 @@ export const DisasterFeaturesModal: React.FC<DisasterFeaturesModalProps> = ({ op
 
   // WebSerial LoRa / Meshtastic Hardware Bridge state
   const [serialStatus, setSerialStatus] = useState<string>('Not connected');
+  const morseHandleRef = useRef<MorseBlinkHandle | null>(null);
 
   const rescueAssignments = useSimStore((s) => s.rescueAssignments);
   const updateAssignmentStatus = useSimStore((s) => s.updateAssignmentStatus);
@@ -57,6 +59,7 @@ export const DisasterFeaturesModal: React.FC<DisasterFeaturesModalProps> = ({ op
   useEffect(() => {
     return () => {
       micCleanupRef.current?.();
+      morseHandleRef.current?.stop();
     };
   }, []);
 
@@ -151,38 +154,12 @@ export const DisasterFeaturesModal: React.FC<DisasterFeaturesModalProps> = ({ op
     }
   };
 
-  const playMorseAudio = () => {
-    if (typeof window === 'undefined') return;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const dot = 0.08;
-    let t = ctx.currentTime + 0.05;
-
-    for (const ch of morseCode) {
-      if (ch === '.' || ch === '-') {
-        const dur = ch === '.' ? dot : dot * 3;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 650;
-        gain.gain.setValueAtTime(0.25, t);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + dur);
-
-        const startOffsetMs = Math.max(0, (t - ctx.currentTime) * 1000);
-        setTimeout(() => setFlashOn(true), startOffsetMs);
-        setTimeout(() => setFlashOn(false), startOffsetMs + dur * 1000);
-
-        t += dur + dot;
-      } else if (ch === ' ') {
-        t += dot * 2;
-      } else if (ch === '/') {
-        t += dot * 4;
-      }
-    }
+  const playMorseAudio = async () => {
+    morseHandleRef.current?.stop();
+    morseHandleRef.current = await playMorseWithFlashlight({
+      text: morseInput,
+      onFlashChange: setFlashOn,
+    });
   };
 
   const exportReportJson = () => {
